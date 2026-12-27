@@ -83,18 +83,22 @@ a:hover {
 
 .post-entry {
     margin-top: 16px;
-}
-
-.post-card {
-    display: block;
     padding: 10px;
     border: 2px solid white;
     background: #101014;
     overflow-wrap: anywhere;
 }
 
-.post-card:hover {
+.post-entry:hover {
     border-color: #ff9100;
+}
+
+.post-card {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
 }
 
 .post-card:focus-visible {
@@ -107,8 +111,49 @@ a:hover {
 }
 
 .post-meta {
-    margin: 0;
+    margin: 6px 0 0;
     font-size: 0.9em;
+}
+
+.authors {
+    margin-top: 16px;
+    padding: 10px;
+    border: 2px solid white;
+    background: black;
+    color: white;
+}
+
+.authors h1 {
+    margin: 0 0 12px;
+}
+
+.author-list,
+.author-social-links,
+.author-posts {
+    padding-left: 24px;
+}
+
+.author-list {
+    margin: 0 0 20px;
+}
+
+.author-profile {
+    padding: 10px;
+    border: 2px solid white;
+    background: #101014;
+    overflow-wrap: anywhere;
+}
+
+.author-profile h2 {
+    margin-top: 0;
+}
+
+.author-profile li {
+    margin: 6px 0;
+}
+
+.author-link {
+    text-decoration: underline;
 }
 
 .blog-post {

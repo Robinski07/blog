@@ -3,7 +3,11 @@ const postStatus = document.querySelector("#post-status");
 const postDetail = document.querySelector("#post-detail");
 const postDetailStatus = document.querySelector("#post-detail-status");
 const searchInput = document.querySelector("#post-search");
+const authorList = document.querySelector("#author-list");
+const authorProfile = document.querySelector("#author-profile");
+const authorStatus = document.querySelector("#author-status");
 const isDetailPage = Boolean(postDetail);
+const isAuthorPage = Boolean(authorList);
 let loadedPosts = [];
 
 function escapeHtml(value) {
@@ -164,6 +168,14 @@ function formatDate(date) {
     }).format(new Date(year, month - 1, day));
 }
 
+function createAuthorLink(author) {
+    const link = document.createElement("a");
+    link.className = "author-link";
+    link.href = `author.html?id=${encodeURIComponent(author.id)}`;
+    link.textContent = author.name;
+    return link;
+}
+
 function createPostElement(post) {
     const article = document.createElement("article");
     article.className = "post-entry";
@@ -175,6 +187,7 @@ function createPostElement(post) {
     const title = document.createElement("h3");
     title.textContent = post.title;
     link.append(title);
+    article.append(link);
 
     const metadata = document.createElement("p");
     metadata.className = "post-meta";
@@ -182,9 +195,8 @@ function createPostElement(post) {
     const time = document.createElement("time");
     time.dateTime = post.date;
     time.textContent = formatDate(post.date);
-    metadata.append(time, document.createTextNode(` · By ${post.author.name}`));
-    link.append(metadata);
-    article.append(link);
+    metadata.append(time, document.createTextNode(" · By "), createAuthorLink(post.author));
+    article.append(metadata);
     return article;
 }
 
@@ -201,7 +213,7 @@ function createPostDetail(post) {
     const time = document.createElement("time");
     time.dateTime = post.date;
     time.textContent = formatDate(post.date);
-    metadata.append(time, document.createTextNode(` · By ${post.author.name}`));
+    metadata.append(time, document.createTextNode(" · By "), createAuthorLink(post.author));
     article.append(metadata);
 
     const content = document.createElement("div");
@@ -248,6 +260,107 @@ async function fetchJson(url) {
         throw new Error(`Could not load ${url}: ${response.status}`);
     }
     return response.json();
+}
+
+function createAuthorProfile(author, posts) {
+    const profile = document.createElement("article");
+    profile.className = "author-profile";
+
+    const name = document.createElement("h2");
+    name.textContent = author.name;
+    profile.append(name);
+
+    if (Array.isArray(author.socialLinks) && author.socialLinks.length) {
+        const links = document.createElement("ul");
+        links.className = "author-social-links";
+        for (const socialLink of author.socialLinks) {
+            const item = document.createElement("li");
+            const url = safeUrl(socialLink.url, document.baseURI);
+            if (url) {
+                const link = document.createElement("a");
+                link.href = url;
+                link.textContent = socialLink.label;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                item.append(link);
+            } else {
+                item.textContent = socialLink.label;
+            }
+            links.append(item);
+        }
+        profile.append(links);
+    }
+
+    const postsHeading = document.createElement("h3");
+    postsHeading.textContent = "Blog posts";
+    profile.append(postsHeading);
+
+    const authorPosts = posts.filter((post) => post.authorId === author.id);
+    if (authorPosts.length) {
+        const list = document.createElement("ul");
+        list.className = "author-posts";
+        for (const post of authorPosts) {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = `post.html?id=${encodeURIComponent(post.id)}`;
+            link.textContent = post.title;
+            const time = document.createElement("time");
+            time.dateTime = post.date;
+            time.textContent = formatDate(post.date);
+            item.append(link, document.createTextNode(" · "), time);
+            list.append(item);
+        }
+        profile.append(list);
+    } else {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "No blog posts yet.";
+        profile.append(emptyMessage);
+    }
+
+    return profile;
+}
+
+async function loadAuthorPage() {
+    if (window.location.protocol === "file:") {
+        authorStatus.textContent =
+            "Firefox blocks loading local JSON files from file://. Run start-blog.bat to open this blog.";
+        return;
+    }
+
+    try {
+        const [authors, posts] = await Promise.all([
+            fetchJson("authors.json"),
+            fetchJson("posts.json")
+        ]);
+        if (!Array.isArray(authors) || !Array.isArray(posts)) {
+            throw new Error("Author and post registries must contain JSON arrays.");
+        }
+
+        const entries = authors.map((author) => {
+            const link = createAuthorLink(author);
+            const item = document.createElement("li");
+            item.append(link);
+            return item;
+        });
+        authorList.replaceChildren(...entries);
+
+        const authorId = new URLSearchParams(window.location.search).get("id");
+        const author = authors.find((entry) => entry.id === authorId);
+        if (authorId && !author) {
+            authorStatus.textContent = "That author could not be found.";
+            document.title = "Author not found - blog - robinski.ch";
+            return;
+        }
+
+        if (author) {
+            document.title = `${author.name} - Authors - blog - robinski.ch`;
+            authorProfile.replaceChildren(createAuthorProfile(author, posts));
+        }
+        authorStatus.textContent = authors.length ? "" : "No authors yet.";
+    } catch (error) {
+        console.error("Could not load blog authors.", error);
+        authorStatus.textContent = "Authors could not be loaded. Please try again later.";
+    }
 }
 
 async function loadPosts() {
@@ -309,4 +422,8 @@ async function loadPosts() {
 if (searchInput) {
     searchInput.addEventListener("input", renderPosts);
 }
-loadPosts();
+if (isAuthorPage) {
+    loadAuthorPage();
+} else {
+    loadPosts();
+}
