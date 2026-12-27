@@ -9,6 +9,16 @@
         "name": "Robin"
       },
       "url": "../post.html?id=test-post"
+    },
+    {
+      "id": "personal-website",
+      "title": "Building my personal website",
+      "date": "2026-12-27",
+      "author": {
+        "id": "robinski.ch",
+        "name": "Robin"
+      },
+      "url": "../post.html?id=personal-website"
     }
   ]
 }

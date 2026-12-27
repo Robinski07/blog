@@ -16,13 +16,21 @@
         <img src="images/logo.gif" alt="Logo" class="title_logo">
 
         <main class="layout">
+            <aside class="sidebar sidebar-chapters">
+                <nav class="sidebar-box" aria-labelledby="chapter-heading">
+                    <h2 id="chapter-heading">Chapters</h2>
+                    <ul id="chapter-list" class="chapter-list"></ul>
+                </nav>
+            </aside>
+
             <div class="center">
-                <div class="overview">
+                <section class="overview">
+                    <h2>About this blog</h2>
                     <p>This is my personal blog, where I write things about my interests. Mostly tech & travelling.</p>
                     <p>Main site: <a href="https://robinski.ch" target="_blank" rel="noopener noreferrer">robinski.ch</a></p>
-                </div>
+                </section>
 
-                <div class="posts">
+                <section class="posts">
                     <h2>Blog Posts</h2>
                     <label class="search-label" for="post-search">Search posts</label>
                     <input
@@ -34,8 +42,16 @@
                     >
                     <p id="post-status" class="post-status" aria-live="polite">Loading posts...</p>
                     <div id="post-list" class="post-list"></div>
-                </div>
+                </section>
             </div>
+
+            <aside class="sidebar sidebar-latest">
+                <section class="sidebar-box" aria-labelledby="latest-heading">
+                    <h2 id="latest-heading">Latest Posts</h2>
+                    <p id="latest-post-status" class="post-status" aria-live="polite">Loading latest posts...</p>
+                    <ul id="latest-post-list" class="latest-post-list"></ul>
+                </section>
+            </aside>
         </main>
 
         <div class="footer">

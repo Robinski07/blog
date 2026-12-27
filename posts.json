@@ -5,5 +5,12 @@
     "date": "2026-12-27",
     "authorId": "robinski.ch",
     "file": "posts/test.md"
+  },
+  {
+    "id": "personal-website",
+    "title": "Building my personal website",
+    "date": "2026-12-27",
+    "authorId": "robinski.ch",
+    "file": "posts/personal-website.md"
   }
 ]

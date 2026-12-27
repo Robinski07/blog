@@ -16,6 +16,13 @@
         <img src="images/logo.gif" alt="Logo" class="title_logo">
 
         <main class="layout">
+            <aside class="sidebar sidebar-chapters">
+                <nav class="sidebar-box" aria-labelledby="chapter-heading">
+                    <h2 id="chapter-heading">Chapters</h2>
+                    <ul id="chapter-list" class="chapter-list"></ul>
+                </nav>
+            </aside>
+
             <div class="center">
                 <a class="back-link" href="index.html">&lt;&lt; Home</a>
                 <section class="authors">
@@ -25,6 +32,14 @@
                     <div id="author-profile"></div>
                 </section>
             </div>
+
+            <aside class="sidebar sidebar-latest">
+                <section class="sidebar-box" aria-labelledby="latest-heading">
+                    <h2 id="latest-heading">Latest Posts</h2>
+                    <p id="latest-post-status" class="post-status" aria-live="polite">Loading latest posts...</p>
+                    <ul id="latest-post-list" class="latest-post-list"></ul>
+                </section>
+            </aside>
         </main>
 
         <div class="footer">
