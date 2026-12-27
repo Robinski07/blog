@@ -1,0 +1,14 @@
+{
+  "posts": [
+    {
+      "id": "test-post",
+      "title": "Test Post",
+      "date": "2026-12-27",
+      "author": {
+        "id": "robinski.ch",
+        "name": "Robin"
+      },
+      "url": "../post.html?id=test-post"
+    }
+  ]
+}

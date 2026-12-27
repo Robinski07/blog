@@ -1,0 +1,9 @@
+[
+  {
+    "id": "test-post",
+    "title": "Test Post",
+    "date": "2026-12-27",
+    "authorId": "robinski.ch",
+    "file": "posts/test.md"
+  }
+]

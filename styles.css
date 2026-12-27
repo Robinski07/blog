@@ -1,0 +1,170 @@
+body {
+    background-image: url("images/background.gif");
+    font-family: "Audiowide", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #ff9100;
+}
+
+.title_logo {
+    height: 100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    margin: 50px 200px 0;
+}
+
+.center {
+    flex: 1;
+    min-width: 0;
+}
+
+.overview,
+.posts {
+    text-align: center;
+    color: white;
+    border-style: solid;
+    background-color: black;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.posts {
+    margin-top: 24px;
+    padding: 6px 10px 10px;
+}
+
+.posts h2 {
+    margin: 0 0 12px;
+}
+
+.search-label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.post-search {
+    width: min(100%, 420px);
+    padding: 8px 10px;
+    color: white;
+    border: 2px solid white;
+    background: #101014;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.post-search:focus {
+    outline: 2px solid #ff9100;
+    outline-offset: 2px;
+}
+
+.post-status {
+    margin: 12px 0;
+}
+
+.post-list {
+    text-align: left;
+}
+
+.post-entry {
+    margin-top: 16px;
+}
+
+.post-card {
+    display: block;
+    padding: 10px;
+    border: 2px solid white;
+    background: #101014;
+    overflow-wrap: anywhere;
+}
+
+.post-card:hover {
+    border-color: #ff9100;
+}
+
+.post-card:focus-visible {
+    outline: 2px solid #ff9100;
+    outline-offset: 3px;
+}
+
+.post-card h3 {
+    margin: 0 0 6px;
+}
+
+.post-meta {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.blog-post {
+    margin-top: 16px;
+    padding: 10px;
+    border: 2px solid white;
+    background: #101014;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.blog-post h1 {
+    margin: 0 0 8px;
+}
+
+.blog-post .post-meta {
+    margin-bottom: 16px;
+}
+
+.post-content {
+    text-align: left;
+}
+
+.post-content pre {
+    padding: 10px;
+    overflow-x: auto;
+    background: #000;
+}
+
+.post-content img {
+    max-width: 100%;
+}
+
+.footer_snowpile {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    height: auto; 
+    opacity: 0.9;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+@media (max-width: 1000px) {
+    .layout {
+        gap: 24px;
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+}
+
+@media (max-width: 700px) {
+    .layout {
+        margin: 32px 16px 0;
+        gap: 20px;
+    }
+}
