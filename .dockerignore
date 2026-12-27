@@ -4,3 +4,4 @@ Dockerfile
 .git
 start-blog.bat
 __pycache__/
+.gitignore
